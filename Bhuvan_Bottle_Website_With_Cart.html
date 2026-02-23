@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bhuvan Bottles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+        }
+        header {
+            background: #0a6cff;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header img {
+            height: 50px;
+        }
+        nav {
+            font-size: 18px;
+        }
+        .cart-btn {
+            background: white;
+            color: #0a6cff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            width: 250px;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0a6cff;
+        }
+        button {
+            padding: 10px 20px;
+            background: #0a6cff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        footer {
+            background: #0a6cff;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        #cart {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            padding: 15px;
+            display: none;
+        }
+        #cart h3 {
+            margin-top: 0;
+        }
+        .cart-item {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex;align-items:center;gap:15px;">
+        <img src="https://dummyimage.com/100x50/ffffff/0a6cff&text=BHU" alt="Bhuvan Logo">
+        <h2>Bhuvan Bottles</h2>
+    </div>
+    <div class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <img src="b1.jpg">
+        <h3>Hydration Gradient Bottle</h3>
+        <p class="price">₹699</p>
+        <button onclick="addToCart('Hydration Gradient Bottle',699)">Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="b2.jpg">
+        <h3>Motivation Time Bottle</h3>
+        <p class="price">₹849</p>
+        <button onclick="addToCart('Motivation Time Bottle',849)">Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="b3.jpg">
+        <h3>Steel Sports Bottle</h3>
+        <p class="price">₹999</p>
+        <button onclick="addToCart('Steel Sports Bottle',999)">Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="b4.webp">
+        <h3>Allo Premium Bottle</h3>
+        <p class="price">₹899</p>
+        <button onclick="addToCart('Allo Premium Bottle',899)">Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="b5.webp">
+        <h3>Blender Shaker Bottle</h3>
+        <p class="price">₹749</p>
+        <button onclick="addToCart('Blender Shaker Bottle',749)">Add to Cart</button>
+    </div>
+</div>
+
+<div id="cart">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <hr>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<footer>
+    <p>© 2026 Bhuvan Bottles. All Rights Reserved.</p>
+</footer>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        total += price;
+        document.getElementById("cartCount").innerText = cart.length;
+        renderCart();
+    }
+
+    function renderCart() {
+        const cartItems = document.getElementById("cartItems");
+        cartItems.innerHTML = "";
+        cart.forEach(item => {
+            cartItems.innerHTML += `<div class='cart-item'>${item.name} - ₹${item.price}</div>`;
+        });
+        document.getElementById("total").innerText = total;
+    }
+
+    function toggleCart() {
+        const cartBox = document.getElementById("cart");
+        cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+    }
+
+    function checkout() {
+        alert("Thank you for shopping with Bhuvan Bottles!");
+        cart = [];
+        total = 0;
+        document.getElementById("cartCount").innerText = 0;
+        renderCart();
+        toggleCart();
+    }
+</script>
+
+</body>
+</html>
